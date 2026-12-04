@@ -18,6 +18,7 @@ MB = 1000000
 MIB = 1024 ** 2
 
 SLACK_WEBHOOK_URL = os.environ.get("SLACK_WEBHOOK_URL")
+MAC_ADDRESS = os.environ.get("MAC_ADDRESS")
 
 ARGUMENTOS = {"disk_usage": "/", "cpu_percent": 1}
 
