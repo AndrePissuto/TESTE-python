@@ -35,16 +35,7 @@ cursor = conexao.cursor()
 
 
 def pegar_mac():
-    stats = p.net_if_stats()
-    for interface, enderecos in p.net_if_addrs().items():
-        if interface not in stats or not stats[interface].isup:
-            continue
-        for endereco in enderecos:
-            if endereco.family == p.AF_LINK:
-                so_digitos = endereco.address.replace("-", "").replace(":", "")
-                if so_digitos != "" and so_digitos != "000000000000":
-                    return endereco.address.replace("-", ":").upper()
-    return None
+    return MAC_ADDRESS
 
 
 def buscar_equipamento(mac):
